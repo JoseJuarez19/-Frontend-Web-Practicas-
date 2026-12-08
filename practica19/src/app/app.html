@@ -1,0 +1,52 @@
+<header class="barra">
+  <div class="barra__interior">
+    <span class="barra__marca">
+      <img src="logo.svg" alt="" />
+      Gimnasio Titanes
+    </span>
+    <span class="barra__etiqueta">Panel</span>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="encabezado">
+    <div>
+      <h1>Tablero</h1>
+      <p>Las clases del gimnasio, con datos locales.</p>
+    </div>
+
+    <div class="acciones">
+      <button class="boton boton--secundario" (click)="vaciar()" [disabled]="totalClases() === 0">
+        Vaciar catálogo
+      </button>
+      <button class="boton" (click)="restaurar()" [disabled]="catalogoCompleto()">
+        Restaurar catálogo
+      </button>
+    </div>
+  </div>
+
+  <!-- El resumen: se recalcula solo cuando cambia el catálogo -->
+  <section class="resumen">
+    <div class="resumen__dato">
+      <span class="resumen__numero">{{ totalClases() }}</span>
+      <span class="resumen__texto">clases en total</span>
+    </div>
+    <div class="resumen__dato">
+      <span class="resumen__numero">{{ minutosSemana() }}</span>
+      <span class="resumen__texto">minutos a la semana</span>
+    </div>
+    <div class="resumen__dato">
+      <span class="resumen__numero">{{ clasesLargas() }}</span>
+      <span class="resumen__texto">clases de una hora o más</span>
+    </div>
+  </section>
+
+  <!-- @for repite la tarjeta; track le dice a Angular cómo reconocer cada clase -->
+  <div class="rejilla">
+    @for (c of clases(); track c.id) {
+      <app-tarjeta-clase [clase]="c" />
+     @empty {
+      <p class="vacio" style="grid-column: 1 / -1">No hay clases en el catálogo.</p>
+    }
+  </div>
+</main>
