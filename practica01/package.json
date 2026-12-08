@@ -1,0 +1,15 @@
+{
+  "name": "multas",
+  "version": "1.0.0",
+  "description": "Práctica 1 - Descubriendo TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "José Juárez",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}
